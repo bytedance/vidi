@@ -1,8 +1,8 @@
-# [Vidi2.5: Large Multimodal Models for Video Understanding and Creation](https://arxiv.org/pdf/2511.19529)
+# [Vidi3: Toward Fine-grained Perception for Video Understanding and Creation](https://arxiv.org/abs/2612.21337)
 
 Homepage: https://bytedance.github.io/vidi-website/
 
-> We introduce Vidi, a family of Large Multimodal Models (LMMs) for a wide range of video understanding and editing (VUE) scenarios. The first release focuses on temporal retrieval (TR), i.e., identifying the time ranges in input videos corresponding to a given text query. The second release evolves toward a foundation model with state-of-the-art spatio-temporal grounding (STG) and temporal retrieval capability while maintaining basic open-ended video QA performance. 
+> We introduce Vidi, a family of Large Multimodal Models (LMMs) for a wide range of video understanding and editing (VUE) scenarios. The first release focuses on temporal retrieval (TR), i.e., identifying the time ranges in input videos corresponding to a given text query. The second release evolves toward a foundation model with state-of-the-art spatio-temporal grounding (STG) and temporal retrieval capability while maintaining basic open-ended video QA performance. The third release pushes the fine-grained perception to tracklet and shot level with ID consistency between shots. The model also has generic capablity for understanding text/image/video/audio input.
 
 ## Release
 - [12/14/2026] 🔥 Vidi3 released at [Report](https://arxiv.org/abs/2612.21337), [Homepage](https://bytedance.github.io/vidi-website/), [Github](https://github.com/bytedance/vidi), and [Demo](https://vidi.byteintl.com/). VUE-VP will be released soon.
