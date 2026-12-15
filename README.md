@@ -5,6 +5,7 @@ Homepage: https://bytedance.github.io/vidi-website/
 > We introduce Vidi, a family of Large Multimodal Models (LMMs) for a wide range of video understanding and editing (VUE) scenarios. The first release focuses on temporal retrieval (TR), i.e., identifying the time ranges in input videos corresponding to a given text query. The second release evolves toward a foundation model with state-of-the-art spatio-temporal grounding (STG) and temporal retrieval capability while maintaining basic open-ended video QA performance. 
 
 ## Release
+- [12/14/2026] 🔥 Vidi3 released at [Report](https://arxiv.org/abs/2612.21337), [Homepage](https://bytedance.github.io/vidi-website/), [Github](https://github.com/bytedance/vidi), and [Demo](https://vidi.byteintl.com/). VUE-VP will be released soon.
 - [01/20/2026] 🔥 Vidi2.5 released with updated report, github, and demo. VUE_PLOT benchmark and Vidi1.5-9B weight with finetune code are included.
 - [11/25/2025] 🔥 Vidi2 released at [Report](https://arxiv.org/pdf/2511.19529), [Github](https://github.com/bytedance/vidi), [Homepage](https://bytedance.github.io/vidi-website/), [Demo](https://vidi.byteintl.com/).
 - [08/29/2025] 🔥 Vidi1.5-9B demo released at https://vidi.byteintl.com/ with new UI design.
@@ -20,7 +21,16 @@ Homepage: https://bytedance.github.io/vidi-website/
 
 
 ## Demo
-The demo has been updated at [https://vidi.byteintl.com/](https://vidi.byteintl.com/). The demo has two pages, including vidi base page, and vidi-edit page.
+
+The new demo has been updated at [https://vidi.byteintl.com/](https://vidi.byteintl.com/). You can chat with the bot and upload multiple media files including video, audio, image. You can also select the capability cards to use the pre-defined prompt and setting.
+
+The legacy demo is still available at [https://vidi.byteintl.com/old](https://vidi.byteintl.com/old).
+
+<details>
+<summary>Legacy demo usage instructions</summary>
+
+The legacy demo has two pages: Vidi and Vidi-Edit.
+
 ### Vidi
 
 <!-- Grounding, Retrieval, Character, Chapter, Highlight, VQA, Thinking -->
@@ -46,6 +56,8 @@ The demo has been updated at [https://vidi.byteintl.com/](https://vidi.byteintl.
 ### Vidi-Edit
 
 Select the "Edit" page. Upload multiple videos and click generate button. It will automatically output an edited video with storyline, music, effect, etc.
+
+</details>
 
 
 ## Evaluation (VUE-STG)
