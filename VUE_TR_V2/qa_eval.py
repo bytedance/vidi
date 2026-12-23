@@ -6,7 +6,6 @@ import os
 import os.path as osp
 import argparse
 import json
-import copy
 import numpy as np
 import matplotlib.pyplot as plt
 import json
@@ -265,16 +264,17 @@ def interval_union(intervals1, intervals2):
 
 # calculate precision and recall
 def compute_precision_recall(results, avg=True):
-    gt_all, pred_all, inter_all, union_all = [], [], [], []
+    gt_all, pred_all, inter_all = [], [], []
     for item in results:
         gt = [[min(interval), max(interval)] for interval in item['gt'] if len(interval) == 2]
         pred = [[min(interval), max(interval)] for interval in item['answer'] if len(interval) == 2]
-        inter = interval_intersection(copy.deepcopy(gt), copy.deepcopy(pred))
-        union = interval_union(copy.deepcopy(gt), copy.deepcopy(pred))
+        # The two-pointer intersection requires sorted, non-overlapping spans.
+        gt = merge_time_spans(np.asarray(gt))
+        pred = merge_time_spans(np.asarray(pred))
+        inter = interval_intersection(gt, pred)
         gt_all.append(sum([interval[1] - interval[0] for interval in gt]))
         pred_all.append(sum([interval[1] - interval[0] for interval in pred]))
         inter_all.append(sum([interval[1] - interval[0] for interval in inter]))
-        union_all.append(sum([interval[1] - interval[0] for interval in union]))
 
     gt_all, pred_all, inter_all = np.array(gt_all), np.array(pred_all), np.array(inter_all)
     recall = []
