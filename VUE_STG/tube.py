@@ -93,10 +93,11 @@ class Tube:
 
         result: dict[str, Tube] = {}
 
-        for qid, g in df.groupby("query_id", sort=False):
-            sub = g[["time_ms", "x0", "y0", "x1", "y1"]].copy()
-            tube = cls.from_dataframe(sub, step_ms)
-            result[qid] = tube
+        # Preserve query and box order without building a DataFrame per query.
+        for qid, time_ms, x0, y0, x1, y1 in df[required].itertuples(index=False, name=None):
+            if qid not in result:
+                result[qid] = cls(step_ms)
+            result[qid].add_bbox(time_ms, (float(x0), float(y0), float(x1), float(y1)))
 
         return result
 
