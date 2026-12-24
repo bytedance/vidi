@@ -313,13 +313,13 @@ class SpatioTemporalEvaluator:
 
     def load_video_info(self, file: str) -> None:
         self._assert_csv(file)
-        df = pd.read_csv(file)
+        df = pd.read_csv(file, dtype={"video_id": str})
         video_info = df.to_dict(orient="records")
         self.video_info_dict = {item["video_id"]: item for item in video_info}
 
     def load_query_info(self, file: str) -> None:
         self._assert_csv(file)
-        df = pd.read_csv(file)
+        df = pd.read_csv(file, dtype={"query_id": str, "video_id": str})
         query_info = df.to_dict(orient="records")
         self.query_info_dict = {item["query_id"]: item for item in query_info}
 
