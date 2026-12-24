@@ -80,7 +80,9 @@ class Tube:
 
     @classmethod
     def load_tubes_from_csv(cls, csv_file, step_ms: int) -> dict[str, "Tube"]:
-        df = pd.read_csv(csv_file)
+        # A prediction subset can have numeric-looking IDs even when the full
+        # benchmark mixes them with text. Keep the original keys in both files.
+        df = pd.read_csv(csv_file, dtype={"query_id": str})
         required = ["query_id", "time_ms", "x0", "y0", "x1", "y1"]
         missing = [c for c in required if c not in df.columns]
         if missing:
