@@ -396,7 +396,6 @@ class SpatioTemporalEvaluator:
                 )
             )
 
-        df = pd.DataFrame(results)
         col_map = {
             "t_iou": "t_IoU",
             "t_recall": "t_Recall",
@@ -409,6 +408,14 @@ class SpatioTemporalEvaluator:
             "legacy_v_precision": "v_Precision",
             "legacy_v_iou_intersection": "v_IoU_Int",
         }
+        if results:
+            df = pd.DataFrame(results)
+        else:
+            # Keep the numeric schema for grouping and mean(numeric_only=True)
+            # when every query was skipped.
+            columns = ["avg_area", "video_length", "gt_length", *col_map]
+            df = pd.DataFrame(columns=columns, dtype=float)
+            df.insert(0, "query_id", pd.Series(dtype=object))
         df = df.rename(columns=col_map)
 
         if grouped:
