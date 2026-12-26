@@ -33,8 +33,7 @@ def draw_plot(result_rates, attribute, plot_name, output_dir=''):
     else:
         sub_folder = ""
     output_path = osp.join(output_dir, sub_folder)
-    if not osp.isdir(output_path): 
-        os.mkdir(output_path)
+    os.makedirs(output_path or '.', exist_ok=True)
 
     thres = np.linspace(0, 1, 101)
     # calculate AUC for each model
@@ -352,7 +351,7 @@ def print_result(model_name, nums, precision, recall, auc):
     print("-----------------------------------------------------")
 
 # print results for each attribute
-def print_attribute_result(precision_scores, recall_scores, iou_scores, attributes):
+def print_attribute_result(precision_scores, recall_scores, iou_scores, attributes, output_dir='results'):
     data = []
     for i, attr in enumerate(attributes):
         for algo_name in iou_scores:
@@ -361,9 +360,9 @@ def print_attribute_result(precision_scores, recall_scores, iou_scores, attribut
     
     df = pd.DataFrame(data, columns=['attribute', 'method', 'precision', 'recall', 'iou'])
     df.set_index(['attribute', 'method'], inplace=True)
-    df_formatted = df.applymap(lambda x: f"{x*100:.2f}%")
+    df_formatted = df.apply(lambda col: col.map(lambda x: f"{x*100:.2f}%"))
     print(df_formatted)
-    df_formatted.to_csv("results/results_table.csv")
+    df_formatted.to_csv(osp.join(output_dir, "results_table.csv"))
 
 # evaluate results
 def evaluate_results(output_dir, res_path, gt_path):
@@ -388,7 +387,7 @@ def evaluate_results(output_dir, res_path, gt_path):
     # attribute evaluation
     precision_scores, recall_scores, iou_scores = breakdown_results(attributes, all_results, output_dir)
     radar_plot(attributes, all_results, iou_scores, 'IoU', output_dir)
-    print_attribute_result(precision_scores, recall_scores, iou_scores, attributes)
+    print_attribute_result(precision_scores, recall_scores, iou_scores, attributes, output_dir)
 
 if __name__ == "__main__":
     # Parse arguments

@@ -7,8 +7,7 @@ cd VUE_TR
 bash install.sh
 python3 -u qa_eval.py --pred_path results_Vidi.json
 ```
-The result figures will be saved in the output folder ('./results' by default)
-. See example figures below:
+The figures and `results_table.csv` are written to `--output_dir` (default `./results`). Missing parent directories are created automatically. See example figures below:
 
 <img src="results/IoU_radar_plot.png" width="300"/> <img src="results/overall_IoU_plot.png" width="377"/> 
 
