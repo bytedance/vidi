@@ -79,10 +79,9 @@ We release the ground-truth annotation and evaluation results in 5 json files. R
 ```
 cd VUE_TR_V2
 bash install.sh
-python3 -u qa_eval.py --pred_path results_Vidi.json
+python3 -u qa_eval.py --pred_path results_Vidi2.json
 ```
-The result figures will be saved in the output folder ('./results' by default)
-.
+The figures and `results_table.csv` are written to `--output_dir` (default `./results`). Missing parent directories are created automatically.
 
 <img src="VUE_TR_V2/results/IoU_radar_plot.png" width="300"/> <img src="VUE_TR_V2/results/overall_IoU_plot.png" width="377"/> 
 
