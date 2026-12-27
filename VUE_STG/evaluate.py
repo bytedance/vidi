@@ -340,7 +340,10 @@ class SpatioTemporalEvaluator:
     ) -> dict[str, Any]:
         raw_result = compare_tubes(gt_tube, pred_tube)
         avg_area = gt_tube.get_avg_area()
+        # get_length counts occupied slices. The duration groups below use seconds.
         gt_length = gt_tube.get_length()
+        if gt_tube.step_ms != 1000:
+            gt_length = gt_length * gt_tube.step_ms / 1000
 
         result = {
             "query_id": qid,
