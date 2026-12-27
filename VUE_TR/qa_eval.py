@@ -5,6 +5,7 @@ Copyright 2025 Bytedance.
 import os
 import os.path as osp
 import argparse
+from itertools import cycle
 import json
 import copy
 import numpy as np
@@ -19,7 +20,7 @@ except AttributeError:  # NumPy < 2.0
 
 # base colors for visualization
 BASE_COLORS = ['blue', 'red', 'green', 'orange', 'cyan', 'grey', 'brown', 'purple', 'pink', 'olive', 'black',\
-               'indianred', 'chocolate', 'darkolivegreen', 'gold', 'darkcyan', 'slategrey', 'darkblue', 'indigo'\
+               'indianred', 'chocolate', 'darkolivegreen', 'gold', 'darkcyan', 'slategrey', 'darkblue', 'indigo',\
                'deeppink', 'sienna', 'crimson', 'darkseagreen', 'dodgerblue', 'navy', 'violet', 'tan', 'teal']
 
 # draw plots w.r.t different attributes
@@ -39,7 +40,7 @@ def draw_plot(result_rates, attribute, plot_name, output_dir=''):
     thres = np.linspace(0, 1, 101)
     # calculate AUC for each model
     auc_scores = {algo: _trapezoid(result_rate, thres)*100 for algo, result_rate in result_rates.items()}
-    colors = {algo: BASE_COLORS[idx] for idx, (algo, _) in enumerate(result_rates.items())}
+    colors = dict(zip(result_rates, cycle(BASE_COLORS)))
 
     # sort models by AUC scores
     sorted_auc_scores = sorted(auc_scores.items(), key=lambda x: x[1], reverse=False)
@@ -78,7 +79,7 @@ def draw_plot(result_rates, attribute, plot_name, output_dir=''):
 
 # draw radar plot w.r.t attributes
 def radar_plot(attributes, all_results, scores, mode, output_dir=''):
-    colors = {algo: BASE_COLORS[idx] for idx, (algo, _) in enumerate(all_results.items())}
+    colors = dict(zip(all_results, cycle(BASE_COLORS)))
     num_vars = len(attributes)
     angles = np.linspace(0, 2 * np.pi, num_vars, endpoint=False).tolist()
     angles += angles[:1]  # complete the loop
