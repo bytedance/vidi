@@ -31,8 +31,8 @@ def load_audio(file, sample_rate=16000, time_range=None):
     ]
     if time_range is not None:
         cmd += [
-            "-ss", f"{time_range[0]:.2f}",
-            "-t", f"{time_range[1]-time_range[0]:.2f}"
+            "-ss", f"{time_range[0]:.6f}",
+            "-t", f"{time_range[1] - time_range[0]:.6f}"
         ]
     cmd += [
         "-f", "s16le",
