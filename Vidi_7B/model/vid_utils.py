@@ -5,15 +5,26 @@ from decord import VideoReader, cpu
 
 
 def load_video(file, fps=1., time_range=None, num_threads=0):
+    if not np.isfinite(fps) or fps <= 0:
+        raise ValueError("fps must be finite and positive")
     vr = VideoReader(str(file), ctx=cpu(0), num_threads=num_threads)
+    source_fps = vr.get_avg_fps()
     if time_range is None:
-        sample_fps = round(vr.get_avg_fps()/fps)
-        frame_idx = [i for i in range(0, len(vr), sample_fps)]
+        stride = max(1, round(source_fps / fps))
+        frame_idx = list(range(0, len(vr), stride))
     else:
-        idx_s = time_range[0] * vr.get_avg_fps()
-        idx_e = time_range[1] * vr.get_avg_fps()
-        num_steps = (time_range[1] - time_range[0]) * fps
-        frame_idx = np.linspace(round(idx_s), round(idx_e), round(num_steps), dtype=int)
+        start, end = time_range
+        if not np.isfinite(start) or not np.isfinite(end):
+            raise ValueError("time_range must have finite endpoints")
+        start = max(0, start)
+        end = min(len(vr) / source_fps, end)
+        if end <= start:
+            raise ValueError("time_range must overlap the video")
+        # A valid short interval may round to zero samples or start at len(vr).
+        idx_s = min(round(start * source_fps), len(vr) - 1)
+        idx_e = min(round(end * source_fps), len(vr) - 1)
+        num_steps = max(1, round((end - start) * fps))
+        frame_idx = np.linspace(idx_s, idx_e, num_steps, dtype=int)
     video = vr.get_batch(frame_idx).asnumpy()
     video = [Image.fromarray(x).convert('RGB') for x in video]
     
