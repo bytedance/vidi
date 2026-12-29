@@ -50,7 +50,7 @@ class _ExpandKVFunction(torch.autograd.Function):
         k_splits = torch.chunk(k, chunks=num_heads_kv, dim=num_head_dim)
         v_splits = torch.chunk(v, chunks=num_heads_kv, dim=num_head_dim)
         k_repeats, v_repeats = [], []
-        # for each split, we copy it to repeat_times copys.
+        # for each split, we copy it to repeat_times copies.
         for split in k_splits:
             k_split_repeat = split.repeat(repeat_index)
             k_repeats.append(k_split_repeat)
@@ -150,7 +150,7 @@ class UlyssesAttention(torch.nn.Module):
         head_dim = 2
         num_head_kv = key.shape[head_dim]
         if self.ulysses_degree > num_head_kv:
-            assert self.ulysses_degree % num_head_kv == 0, "Ulysses require num_head_kv to be dividable by sp degree."
+            assert self.ulysses_degree % num_head_kv == 0, "Ulysses requires sp degree to be divisible by num_head_kv."
             key, value = expandKV(key, value, self.ulysses_degree // num_head_kv, head_dim)
         
         sp_rank = get_ulysses_sp_rank()
