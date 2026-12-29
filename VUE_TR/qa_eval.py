@@ -202,7 +202,7 @@ def breakdown_results(attributes, all_results, output_dir):
             draw_plot(result_rates[plot_name][i], attributes[i], plot_name, output_dir=output_dir)
     return pre_scores, rec_scores, iou_scores
 
-# merge overlapping or adjacnet time ranges
+# merge overlapping or adjacent time ranges
 def merge_time_spans(intervals):
     if len(intervals) == 0:
         return np.array([])
